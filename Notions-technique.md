@@ -47,6 +47,14 @@ Les actions et leur implication:
 
 # config/Config.js
 
-Utilitaire permettant de setup comment les querry au backend vont être effectuées.
+Utilitaire permettant de setup comment les query au backend vont être effectuées.
+
+La variable `CONFIG` contient l'adresse et quelques endpoints utiles pour faire des query au backend.
+
+4 méthodes sont mises à dispositions pour accéder au backend:
+- Get
+- Post
+- Patch
+- Delete
 
 # Shared note
