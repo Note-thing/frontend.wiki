@@ -69,5 +69,5 @@ ASDASFDSAF
 
 Pour générer le PDF, nous utilisons la librairie `jspdf`. 
 
-La génération du PDF ce fait en reprenant le rendus HTML généré par notre éditeur Markdown et le passe à jspdf qui, lui, fait le nécessaire pour pour transformer le HTML en PDF.
+La génération du PDF ce fait en reprenant le rendus HTML généré par notre éditeur Markdown et le passe à jspdf qui, lui, fait le nécessaire pour transformer le HTML en PDF.
 
