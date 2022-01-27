@@ -1,16 +1,39 @@
+# Context API / useReducer
+Afin de partager des états entre des différents components nous avons opter pour une implémentation de Context API. Des états sont stockés et gérés en utilisant useReducer avec un réducteur. 
+
+Dans notre approche, chaque contexte contient un seul état de type objet, avec plusieurs attributs de type objet, qui sont mis à jour par un seul réducteur. Dans l'ensemble, le nombre d'actions sur des états n'est pas exceptionnelles grand pour justifier l'utilisation de plusieurs différents réducteurs.  
+
+# MainContext
+
+Son utilité est de stocker et rendre disponible les états globaux dont nous en avons besoin dans l'intégralité de l'application. Il contient des reducers, spécifique aux actions sur les états de l'utilisateur, permettant de propager la mise à jour du state courant en fonction d'un type d'action. Son autre utilisation est l'affichage des dialogues, avec un attribut « dialog » de type objet qui fait afficher automatiquement le dialog correspondant quand cet état est mis à jour. 
+
+Les états qui sont utilisées et mises à jour sont:
+
+```
+ - user     # Contient l'utilisateur actuellement connecté
+ - dialog   # Contient un message à être affiché sur l'application pour l'utilisateur
+```
+
+Les actions et leur implication :
+
+```
+ - login    # Met à jour la variable `user`
+ - logout   # Met à jour la variable `user`
+ - dialog   # Met à jour la variable `dialog`
+```
 # NoteContext
-
-Ce fichier contient des reducers, spécifique aux actions sur les notes, permettant de propager la mise à jour du state courant en fonction d'un type d'action.
-
+Ce fichier contient des reducers, spécifique aux actions sur les notes, permettant de propager la mise à jour du state courant en fonction d'un type d'action. Le NoteContext fournis des états globaux aux components en relation avec les Notes. 
+L’affichage d’une certaine note dans l’éditeurs, ou des paramètres d’un dossier, dépendent de l’url. Par exemple directory/1/note/3 : nous avons la note 2 qui est dans l’éditeur et le dossier 1 qui est ouvert dans le menu. 
+NoteContext propose un réducteur permettant aux Components de dispatcher des actions pour changer des états nécessaires pour l’ensemble des fonctionnalités-.
 Les variables qui sont utilisées et mises à jour sont:
 
 ```
- - directories   # Contient tous les dossiers et notes de l'utilisateur connecté
+ - directories   # Contient la structure de tous les dossiers et de toutes les notes de l'utilisateur connecté
  - directory     # Contient le dossier actuellement ouvert
  - note          # Contient la note actuellement ouverte
 ```
 
-Les actions et leur implication:
+Les actions et leur implication :
 
 ```
  - reset              # Remets à zéro les variables `directory` et `note` et propage les modifications pour la variable `directories`
@@ -23,48 +46,9 @@ Les actions et leur implication:
 ```
 
 Lors de l’initialisation, une requête asynchrone va être effectuée de manière à récupérer les dossiers et les notes qui seront stockés dans la variable `directories`.
-
+Le NoteContext est responsable de restaurer les états après un éventuel refresh de page : il va envoyer des requêtes vers l’API pour récupérer toutes les données nécessaires pour l’url courante. Pour donner suite à un changement de l’URL, le NoteContext va réagir et interroger l’API pour obtenir des données de cette autre note et mettre à jour son état. 
+Ainsi toutes les requêtes GET, acquisitions des datas pour des components utilisant NoteContext, se fait depuis le NoteContext. 
 Lors d'un changement de page, en fonction du nouvel emplacement, le dossier actuellement ouvert ainsi que la note actuellement ouverte seront mis à jour respectivement dans les variables `directory` et `note`.
-
-# MainContext
-
-Ce fichier contient des reducers, spécifique aux actions utilisateurs, permettant de propager la mise à jour du state courant en fonction d'un type d'action.
-
-Les variables qui sont utilisées et mises à jour sont:
-
-```
- - user     # Contient l'utilisateur actuellement connecté
- - dialog   # Contient un message à être affiché sur l'application pour l'utilisateur
-```
-
-Les actions et leur implication:
-
-```
- - login    # Met à jour la variable `user`
- - logout   # Met à jour la variable `user`
- - dialog   # Met à jour la variable `dialog`
-```
-
-
-
-# Messages
-Un système de message a été mis en place dans `/src/layout/Dialog.js`, il peut être appelé en utilisateur le dispatcher de `MainContext` avec les lignes suivantes:
-
-```js
-dispatch({
-    type: 'dialog',
-    dialog: {
-        id: '<id_msg>',
-        severity: '<type_de_msg>',
-        is_open: true,
-        info: '<info_sup>'
-    }
-});
-```
-`id_msg` correspond à un message à ajouter directement dans `Dialog.js`. Le `type_de_msg` correspond à la variante d'[Alert de MUI](https://mui.com/components/alert/#main-content). `<info_sup>` permet d'afficher des information supplémentaire par exemple dans le cas de validation d'un formulaire le `id_msg` pourrait faire référence un message indiquant une erreur dans un formulaire (eg: invalid_form) et `<info_sup>` les erreurs précises du formulaire.
-
-
-
 
 
 # config/Config.js
@@ -110,6 +94,23 @@ Afin d'effectuer d'afficher les différentes "pages" de notre application, nous 
 - `/change_password`
 - `/tutorial`
  ainsi qu'une route "fallback" permettant de tester les routes protégées. Ces routes protégées nécessite d'être logguées. Ces routes sont disponibles dans `/src/layout/AppLayout.js`. 
+
+
+# Messages
+Un système de message a été mis en place dans `/src/layout/Dialog.js`, il peut être appelé en utilisateur le dispatcher de `MainContext` avec les lignes suivantes:
+
+```js
+dispatch({
+    type: 'dialog',
+    dialog: {
+        id: '<id_msg>',
+        severity: '<type_de_msg>',
+        is_open: true,
+        info: '<info_sup>'
+    }
+});
+```
+`id_msg` correspond à un message à ajouter directement dans `Dialog.js`. Le `type_de_msg` correspond à la variante d'[Alert de MUI](https://mui.com/components/alert/#main-content). `<info_sup>` permet d'afficher des information supplémentaire par exemple dans le cas de validation d'un formulaire le `id_msg` pourrait faire référence un message indiquant une erreur dans un formulaire (eg: invalid_form) et `<info_sup>` les erreurs précises du formulaire.
 
 
 # Shared note
