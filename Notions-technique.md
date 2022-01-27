@@ -71,3 +71,27 @@ Pour générer le PDF, nous utilisons la librairie `jspdf`.
 
 La génération du PDF ce fait en reprenant le rendus HTML généré par notre éditeur Markdown et le passe à jspdf qui, lui, fait le nécessaire pour transformer le HTML en PDF.
 
+# Connexion de l'utilisateur
+Pour la connexion d'un utilisateur, nous utilisons un JWT. Ce dernier est stocké dans le localStorage avec d'autre informations de l'utilisateur telque son prénom, nom.
+
+Lors d'une requête authentifié, la fonction `requestWithBody` vérifie que le token est présent. Afin de ne pas envoyer une requête nécessitant le JWT alors qu'on sait que la requête va échouée. Sauf url spécial càd:
+- `/signin`
+- `signup`
+- `/password/forgot`
+- `/password/reset`
+- `/users/validate`
+On est redirigé vers `/signin` en cas d'erreur 403
+
+# Routage
+Afin d'effectuer d'afficher les différentes "pages" de notre application, nous utilisation `react-router`. Le router fourni par ce dernier à 2 niveau. Le 1er est dans `/src/App.js`, on y trouve notamment les routes qui ne demande pas d'authentification càd: 
+- `/lost_password`
+- `/validate_account`
+- `/change_password`
+- `/tutorial`
+ ainsi qu'une route "fallback" permettant de tester les routes protégées. Ces routes protégées nécessite d'être logguées. Ces routes sont disponibles dans `/src/layout/AppLayout.js`. 
+
+
+# Shared note
+Le gros de la gestion des notes partagées se trouve dans le `/src/layout/editor/EditorHeader.js`. Elle consiste essentiellement à l'envoie régulier des requêtes (polling) de mise à jour de la note dans le cas des notes miroirs et en lecture seul. Ces requêtes se font à interval de 15 secondes. Dans le cas des notes mirroirs, le polling ce fait uniquement lorsque l'utilisateur n'a pas le verrou càd lorsque c'est un autre utilisateur qui peut éditer la note.
+
+
