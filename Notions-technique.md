@@ -45,6 +45,28 @@ Les actions et leur implication:
  - dialog   # Met à jour la variable `dialog`
 ```
 
+
+
+# Messages
+Un système de message a été mis en place dans `/src/layout/Dialog.js`, il peut être appelé en utilisateur le dispatcher de `MainContext` avec les lignes suivantes:
+
+```js
+dispatch({
+    type: 'dialog',
+    dialog: {
+        id: '<id_msg>',
+        severity: '<type_de_msg>',
+        is_open: true,
+        info: '<info_sup>'
+    }
+});
+```
+`id_msg` correspond à un message à ajouter directement dans `Dialog.js`. Le `type_de_msg` correspond à la variante d'[Alert de MUI](https://mui.com/components/alert/#main-content). `<info_sup>` permet d'afficher des information supplémentaire par exemple dans le cas de validation d'un formulaire le `id_msg` pourrait faire référence un message indiquant une erreur dans un formulaire (eg: invalid_form) et `<info_sup>` les erreurs précises du formulaire.
+
+
+
+
+
 # config/Config.js
 
 Utilitaire permettant de setup comment les queries au backend vont être effectuées.
