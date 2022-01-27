@@ -5,4 +5,4 @@
 # config/Config.js
 
 
-# Shares note
+# Shared note
