@@ -62,4 +62,6 @@ La variable `CONFIG` contient l'adresse et quelques endpoints utiles pour faire 
 
 Chacune de ces méthodes vérifie au préalable si l'endpoint que l'on souhaite atteindre nécessite le token d'un utilisateur connecté ou non.
 
+
 # Shared note
+ASDASFDSAF
