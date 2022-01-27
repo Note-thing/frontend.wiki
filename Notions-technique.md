@@ -52,6 +52,7 @@ Utilitaire permettant de setup comment les query au backend vont être effectué
 La variable `CONFIG` contient l'adresse et quelques endpoints utiles pour faire des query au backend.
 
 4 méthodes sont mises à dispositions pour accéder au backend:
+```
 - Get
 - Post
 - Patch
