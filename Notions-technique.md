@@ -14,12 +14,12 @@ Les actions et leur implication:
 
 ```
  - reset              # Remets à zéro les variables `directory` et `note` et propage les modifications pour la variable `directories`
- - change_directory   # Mets à jour la variable `directory`
- - change_note        # Mets à jour la variable `note`
- - update_directory   # Mets à jour la variable `directories`
- - delete_directory   # Mets à jour la variable `directory` et `directories`
- - update_note        # Mets à jour la variable `note` et `directories`
- - delete_note        # Mets à jour la variable `note`, `directory` et `directories`
+ - change_directory   # Met à jour la variable `directory`
+ - change_note        # Met à jour la variable `note`
+ - update_directory   # Met à jour la variable `directories`
+ - delete_directory   # Met à jour la variable `directory` et `directories`
+ - update_note        # Met à jour la variable `note` et `directories`
+ - delete_note        # Met à jour la variable `note`, `directory` et `directories`
 ```
 
 Lors de l’initialisation, une requête asynchrone vas être effectuée de manière à récupérer les dossiers et les notes qui seront stocké dans la variable `directories`.
