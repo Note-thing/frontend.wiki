@@ -62,4 +62,12 @@ La variable `CONFIG` contient l'adresse et quelques endpoints utiles pour faire 
 
 Chacune de ces méthodes vérifie au préalable si l'endpoint que l'on souhaite atteindre nécessite le token d'un utilisateur connecté ou non.
 
+# Shared note
+ASDASFDSAF
+
+# Génération de PDF
+
+Pour générer le PDF, nous utilisons la librairie `jspdf`. 
+
+La génération du PDF ce fait en reprenant le rendus HTML généré par notre éditeur Markdown et le passe à jspdf qui, lui, fait le nécessaire pour pour transformer le HTML en PDF.
 
