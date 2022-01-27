@@ -1,1 +1,1 @@
-Welcome to the frontend wiki!
+Vous trouverez ici des informations supplémentaires concernant la partie technique de l'application. Certains comportement de certains fichiers sont mieux détaillés pour permettre une meilleure vue d'ensemble du projet et de ce qu'il offre.
