@@ -81,6 +81,8 @@ On est redirigé vers `/signin` en cas d'erreur 403
 
 # Routage
 Afin d'effectuer d'afficher les différentes "pages" de notre application, nous utilisation `react-router`. Le router fourni par ce dernier à 2 niveau. Le 1er est dans `/src/App.js`, on y trouve notamment les routes qui ne demande pas d'authentification càd: 
+- `/signin`
+- `signup`
 - `/lost_password`
 - `/validate_account`
 - `/change_password`
