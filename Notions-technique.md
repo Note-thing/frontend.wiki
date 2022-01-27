@@ -14,12 +14,12 @@ Les actions et leur implication:
 
 ```
  - reset              # Remets à zéro les variables `directory` et `note` et propage les modifications pour la variable `directories`
- - change_directory   # Met à jour la variable `directory`
- - change_note        # Met à jour la variable `note`
- - update_directory   # Met à jour la variable `directories`
- - delete_directory   # Met à jour la variable `directory` et `directories`
- - update_note        # Met à jour la variable `note` et `directories`
- - delete_note        # Met à jour la variable `note`, `directory` et `directories`
+ - change_directory   # Mets à jour la variable `directory`
+ - change_note        # Mets à jour la variable `note`
+ - update_directory   # Mets à jour la variable `directories`
+ - delete_directory   # Mets à jour la variable `directory` et `directories`
+ - update_note        # Mets à jour la variable `note` et `directories`
+ - delete_note        # Mets à jour la variable `note`, `directory` et `directories`
 ```
 
 Lors de l’initialisation, une requête asynchrone vas être effectuée de manière à récupérer les dossiers et les notes qui seront stocké dans la variable `directories`.
@@ -52,10 +52,14 @@ Utilitaire permettant de setup comment les query au backend vont être effectué
 La variable `CONFIG` contient l'adresse et quelques endpoints utiles pour faire des query au backend.
 
 4 méthodes sont mises à dispositions pour accéder au backend:
+
 ```
-- Get
-- Post
-- Patch
-- Delete
+ - Get      # Effectue une requête GET sur l'endpoint voulus avec les données passé en paramètre
+ - Post     # Effectue une requête POST sur l'endpoint voulus avec les données passé en paramètre
+ - Patch    # Effectue une requête PATCH sur l'endpoint voulus avec les données passé en paramètre
+ - Delete   # Effectue une requête DELETE sur l'endpoint voulus avec les données passé en paramètre
+```
+
+Chacune de ces méthodes vérifie au préalable si l'endpoint que l'on souhaite atteindre nécessite le token d'un utilisateur connecté ou non.
 
 # Shared note
