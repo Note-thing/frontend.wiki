@@ -79,7 +79,7 @@ Pour la connexion d'un utilisateur, nous utilisons un JWT. Ce dernier est stock�
 
 Lors d'une requête authentifié, la fonction `requestWithBody` vérifie que le token est présent. Afin de ne pas envoyer une requête nécessitant le JWT alors qu'on sait que la requête va échouée. Sauf url spécial càd:
 - `/signin`
-- `signup`
+- `/signup`
 - `/password/forgot`
 - `/password/reset`
 - `/users/validate`
