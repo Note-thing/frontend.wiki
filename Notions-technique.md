@@ -1,13 +1,25 @@
 # NoteContext
 
-Ce fichier contient des reducers permettant de propager la mise à jour du state courant en fonction d'un type d'action.
+Ce fichier contient des reducers, spécifique aux actions sur les notes, permettant de propager la mise à jour du state courant en fonction d'un type d'action.
 
 Les variables qui sont utilisées et mises à jour sont:
 
 ```
- - directories   # contient tous les dossiers et notes de l'utilisateur connecté
- - directory     # contient le dossier actuellement ouvert
- - note          # contient la note actuellement ouverte
+ - directories   # Contient tous les dossiers et notes de l'utilisateur connecté
+ - directory     # Contient le dossier actuellement ouvert
+ - note          # Contient la note actuellement ouverte
+```
+
+Les actions et leur implication:
+
+```
+ - reset              # Remets à zéro les variables `directory` et `note` et propage les modifications pour la variable `directories`
+ - change_directory   # Mets à jour la variable `directory`
+ - change_note        # Mets à jour la variable `note`
+ - update_directory   # Mets à jour la variable `directories`
+ - delete_directory   # Mets à jour la variable `directory` et `directories`
+ - update_note        # Mets à jour la variable `note` et `directories`
+ - delete_note        # Mets à jour la variable `note`, `directory` et `directories`
 ```
 
 Lors de l’initialisation, une requête asynchrone vas être effectuée de manière à récupérer les dossiers et les notes qui seront stocké dans la variable `directories`.
@@ -16,8 +28,25 @@ Lors d'un changement de page, en fonction du nouvel emplacement, le dossier actu
 
 # MainContext
 
+Ce fichier contient des reducers, spécifique aux actions utilisateurs, permettant de propager la mise à jour du state courant en fonction d'un type d'action.
+
+Les variables qui sont utilisées et mises à jour sont:
+
+```
+ - user     # Contient l'utilisateur actuellement connecté
+ - dialog   # Contient un message à être affiché sur l'application pour l'utilisateur
+```
+
+Les actions et leur implication:
+
+```
+ - login    # Mets à jour la variable `user`
+ - logout   # Mets à jour la variable `user`
+ - dialog   # Mets à jour la variable `dialog`
+```
 
 # config/Config.js
 
+Utilitaire permettant de setup comment les querry au backend vont être effectuées.
 
 # Shared note
